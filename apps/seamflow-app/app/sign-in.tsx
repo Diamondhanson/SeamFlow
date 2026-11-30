@@ -13,6 +13,8 @@ import {
 } from '../lib/auth-context';
 import { spacing } from '../lib/theme';
 import { useDialog } from '../lib/dialog';
+import { toUserMessage } from '../lib/error-message';
+import { googleFailureCode } from '../lib/google-error';
 import { useTranslation } from '../lib/i18n';
 import { openLegal } from '../lib/legal-links';
 import { postAuthHref, safeNext } from '../lib/auth-return';
@@ -97,7 +99,15 @@ export default function SignIn() {
       finish();
     } catch (err) {
       if (err instanceof GoogleCancelledError) return;
-      await dialog.error(err, { title: t('auth.googleSignInFailed') });
+      // Say WHY, in a short code someone can read off a screenshot — the
+      // generic message alone made this impossible to diagnose from a phone.
+      await dialog.alert({
+        title: t('auth.googleSignInFailed'),
+        message: `${toUserMessage(err, t).message}\n\n${t('auth.errorCodeLine', {
+          code: googleFailureCode(err),
+        })}`,
+        tone: 'error',
+      });
     } finally {
       setGoogleBusy(false);
     }

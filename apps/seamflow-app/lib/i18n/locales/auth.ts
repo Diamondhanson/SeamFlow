@@ -32,6 +32,7 @@ export const auth = {
     privacyWord: 'Privacy Policy',
     agreeSuffix: '.',
     googleSignInFailed: 'Google sign-in failed',
+    errorCodeLine: 'Error code: {code}',
     // Browser OAuth return leg (app/auth/callback.tsx)
     finishingSignIn: 'Finishing sign-in…',
     signInCouldNotComplete: "Couldn't finish signing you in. Please try again.",
@@ -99,6 +100,7 @@ export const auth = {
     privacyWord: 'Politique de confidentialité',
     agreeSuffix: '.',
     googleSignInFailed: 'Échec de la connexion Google',
+    errorCodeLine: 'Code d’erreur : {code}',
     // Retour du flux OAuth navigateur (app/auth/callback.tsx)
     finishingSignIn: 'Finalisation de la connexion…',
     signInCouldNotComplete: 'Impossible de terminer la connexion. Veuillez réessayer.',
@@ -167,6 +169,7 @@ export const auth = {
     privacyWord: 'Política de Privacidade',
     agreeSuffix: '.',
     googleSignInFailed: 'O início de sessão com a Google falhou',
+    errorCodeLine: 'Código de erro: {code}',
     finishingSignIn: 'A concluir o início de sessão…',
     signInCouldNotComplete:
       'Não foi possível concluir o início de sessão. Tente novamente.',
@@ -236,6 +239,7 @@ export const auth = {
     privacyWord: 'Política de Privacidad',
     agreeSuffix: '.',
     googleSignInFailed: 'No se pudo iniciar sesión con Google',
+    errorCodeLine: 'Código de error: {code}',
     // Regreso del navegador tras OAuth (app/auth/callback.tsx)
     finishingSignIn: 'Terminando de iniciar sesión…',
     signInCouldNotComplete: 'No se pudo completar el inicio de sesión. Inténtelo de nuevo.',
@@ -303,6 +307,7 @@ export const auth = {
     privacyWord: 'Sera ya Faragha',
     agreeSuffix: 'yetu.',
     googleSignInFailed: 'Kuingia kwa Google kumeshindikana',
+    errorCodeLine: 'Msimbo wa hitilafu: {code}',
     // Kurudi kutoka kivinjari baada ya OAuth (app/auth/callback.tsx)
     finishingSignIn: 'Inakamilisha kuingia…',
     signInCouldNotComplete: 'Haikuwezekana kukamilisha kuingia. Tafadhali jaribu tena.',
@@ -370,6 +375,7 @@ export const auth = {
     privacyWord: 'سياسة الخصوصية',
     agreeSuffix: '.',
     googleSignInFailed: 'فشل تسجيل الدخول عبر Google',
+    errorCodeLine: 'رمز الخطأ: {code}',
     // العودة من المتصفح بعد OAuth
     finishingSignIn: 'يُكمل تسجيل الدخول…',
     signInCouldNotComplete: 'تعذّر إكمال تسجيل دخولك. حاول مرة أخرى.',
