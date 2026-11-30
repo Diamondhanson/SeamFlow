@@ -40,6 +40,17 @@ export const notifications = {
     inboxSectionHint:
       'What gets recorded here. Turning one off stops both the notification and the inbox entry.',
     type_enquiry_received_label: 'New enquiries',
+    type_nudge_invoice_missing_label: 'Invoice reminders for new orders',
+    type_nudge_inactive_label: 'Reminders when the shop is quiet',
+    type_nudge_feed_upload_label: 'Reminders to post your designs',
+    type_feed_new_designs_label: 'New designs on the feed',
+    type_nudge_unanswered_message_label: 'Reminders to reply to clients',
+    type_nudge_balance_due_label: 'Reminders about unpaid balances',
+    type_nudge_weekly_summary_label: 'Monday summary of your week',
+    type_nudge_design_saved_label: 'Note when clients save your designs',
+    type_nudge_verification_label: 'Reminders to verify your shop',
+    type_nudge_fitting_waiting_label: 'Ready-for-fitting reminders',
+    type_nudge_reorder_label: 'Reminders to order again',
 
     // ── to the client ──────────────────────────────────────────────────────
     type_quote_received: '{tailorName} sent you a quote for “{orderName}”',
@@ -103,6 +114,17 @@ export const notifications = {
     inboxSectionHint:
       'Ce qui est enregistré ici. En désactiver un arrête à la fois la notification et l’entrée.',
     type_enquiry_received_label: 'Nouvelles demandes',
+    type_nudge_invoice_missing_label: 'Rappels de facture pour les nouvelles commandes',
+    type_nudge_inactive_label: 'Rappels quand l’atelier est calme',
+    type_nudge_feed_upload_label: 'Rappels pour publier vos modèles',
+    type_feed_new_designs_label: 'Nouveaux modèles dans le fil',
+    type_nudge_unanswered_message_label: 'Rappels pour répondre aux clients',
+    type_nudge_balance_due_label: 'Rappels de soldes impayés',
+    type_nudge_weekly_summary_label: 'Résumé de votre semaine le lundi',
+    type_nudge_design_saved_label: 'Avis quand des clients enregistrent vos modèles',
+    type_nudge_verification_label: 'Rappels pour vérifier votre atelier',
+    type_nudge_fitting_waiting_label: 'Rappels de tenue prête pour l’essayage',
+    type_nudge_reorder_label: 'Rappels pour commander à nouveau',
 
     type_quote_received: '{tailorName} vous a envoyé un devis pour « {orderName} »',
     type_invoice_issued: 'Facture prête pour « {orderName} »',
@@ -161,6 +183,17 @@ export const notifications = {
     inboxSectionHint:
       'O que fica registado aqui. Desligar um item impede a notificação e o registo na caixa de entrada.',
     type_enquiry_received_label: 'Novos pedidos de informação',
+    type_nudge_invoice_missing_label: 'Lembretes de fatura para novas encomendas',
+    type_nudge_inactive_label: 'Lembretes quando a loja está parada',
+    type_nudge_feed_upload_label: 'Lembretes para publicar os seus modelos',
+    type_feed_new_designs_label: 'Novos modelos no feed',
+    type_nudge_unanswered_message_label: 'Lembretes para responder a clientes',
+    type_nudge_balance_due_label: 'Lembretes de saldos por pagar',
+    type_nudge_weekly_summary_label: 'Resumo da semana à segunda-feira',
+    type_nudge_design_saved_label: 'Aviso quando clientes guardam os seus modelos',
+    type_nudge_verification_label: 'Lembretes para verificar a sua loja',
+    type_nudge_fitting_waiting_label: 'Lembretes de roupa pronta para prova',
+    type_nudge_reorder_label: 'Lembretes para encomendar outra vez',
 
     // ── para o cliente ─────────────────────────────────────────────────────
     type_quote_received: '{tailorName} enviou-lhe um orçamento para “{orderName}”',
@@ -221,6 +254,17 @@ export const notifications = {
     inboxSectionHint:
       'Lo que queda registrado aquí. Desactivar uno detiene la notificación y el registro en la bandeja.',
     type_enquiry_received_label: 'Nuevas consultas',
+    type_nudge_invoice_missing_label: 'Recordatorios de factura para pedidos nuevos',
+    type_nudge_inactive_label: 'Recordatorios cuando el taller está tranquilo',
+    type_nudge_feed_upload_label: 'Recordatorios para publicar tus diseños',
+    type_feed_new_designs_label: 'Nuevos diseños en el feed',
+    type_nudge_unanswered_message_label: 'Recordatorios para responder a clientes',
+    type_nudge_balance_due_label: 'Recordatorios de saldos pendientes',
+    type_nudge_weekly_summary_label: 'Resumen de tu semana los lunes',
+    type_nudge_design_saved_label: 'Aviso cuando clientes guardan tus diseños',
+    type_nudge_verification_label: 'Recordatorios para verificar tu taller',
+    type_nudge_fitting_waiting_label: 'Recordatorios de atuendo listo para la prueba',
+    type_nudge_reorder_label: 'Recordatorios para volver a pedir',
 
     // ── al cliente ─────────────────────────────────────────────────────────
     type_quote_received: '{tailorName} le envió una cotización por “{orderName}”',
@@ -281,6 +325,17 @@ export const notifications = {
     inboxSectionHint:
       'Kinachohifadhiwa hapa. Kuzima kimoja kunazuia arifa na pia kumbukumbu ya kikasha.',
     type_enquiry_received_label: 'Maswali mapya',
+    type_nudge_invoice_missing_label: 'Vikumbusho vya ankara kwa oda mpya',
+    type_nudge_inactive_label: 'Vikumbusho duka likiwa kimya',
+    type_nudge_feed_upload_label: 'Vikumbusho vya kuweka mitindo yako',
+    type_feed_new_designs_label: 'Mitindo mipya kwenye mlisho',
+    type_nudge_unanswered_message_label: 'Vikumbusho vya kujibu wateja',
+    type_nudge_balance_due_label: 'Vikumbusho vya salio lisilolipwa',
+    type_nudge_weekly_summary_label: 'Muhtasari wa wiki yako kila Jumatatu',
+    type_nudge_design_saved_label: 'Taarifa wateja wakihifadhi mitindo yako',
+    type_nudge_verification_label: 'Vikumbusho vya kuthibitisha duka lako',
+    type_nudge_fitting_waiting_label: 'Vikumbusho vya vazi tayari kupimwa',
+    type_nudge_reorder_label: 'Vikumbusho vya kuagiza tena',
 
     // ── kwa mteja ──────────────────────────────────────────────────────────
     type_quote_received: '{tailorName} amekutumia bei ya “{orderName}”',
@@ -340,6 +395,17 @@ export const notifications = {
     inboxSectionHint:
       'ما يُسجَّل هنا. إيقاف أي منها يوقف الإشعار وسجل الوارد معًا.',
     type_enquiry_received_label: 'استفسارات جديدة',
+    type_nudge_invoice_missing_label: 'تذكيرات الفواتير للطلبات الجديدة',
+    type_nudge_inactive_label: 'تذكيرات عندما يكون المشغل هادئًا',
+    type_nudge_feed_upload_label: 'تذكيرات لنشر تصاميمك',
+    type_feed_new_designs_label: 'تصاميم جديدة في الصفحة',
+    type_nudge_unanswered_message_label: 'تذكيرات للرد على العملاء',
+    type_nudge_balance_due_label: 'تذكيرات بالمبالغ غير المدفوعة',
+    type_nudge_weekly_summary_label: 'ملخص أسبوعك يوم الاثنين',
+    type_nudge_design_saved_label: 'تنبيه عندما يحفظ العملاء تصاميمك',
+    type_nudge_verification_label: 'تذكيرات لتوثيق مشغلك',
+    type_nudge_fitting_waiting_label: 'تذكيرات بأن الملابس جاهزة للقياس',
+    type_nudge_reorder_label: 'تذكيرات لطلب جديد',
 
     // ── إلى العميل ─────────────────────────────────────────────────────────
     type_quote_received: 'أرسل لك {tailorName} عرض سعر لـ «{orderName}»',
