@@ -66,6 +66,21 @@ export const NotificationTypeSchema = z.enum([
   // that says "bad news, look inside".
   'verification.approved',
   'verification.rejected',
+
+  // Gentle nudges (push only, never stored). Each one is muteable from the
+  // notification settings, capped, and stops on its own if it is ignored —
+  // see the API's nudges.service for the rules.
+  'nudge.invoice_missing',
+  'nudge.inactive',
+  'nudge.feed_upload',
+  'nudge.balance_due',
+  'nudge.unanswered_message',
+  'nudge.design_saved',
+  'nudge.weekly_summary',
+  'nudge.verification',
+  'feed.new_designs',
+  'nudge.fitting_waiting',
+  'nudge.reorder',
 ]);
 export type NotificationType = z.infer<typeof NotificationTypeSchema>;
 
@@ -120,5 +135,62 @@ export type NotificationQuery = z.infer<typeof NotificationQuerySchema>;
 export const NotificationSettingsSchema = z.object({
   /** Opt-OUT list, so new types ship live without a backfill. */
   mutedTypes: z.array(NotificationTypeSchema),
+  /**
+   * Read-only, server to app: the reminder types SeamFlow has switched on from
+   * the ops dashboard right now. The app only offers a mute switch for these —
+   * a switch for a reminder that can never arrive is a switch that lies.
+   * Ignored when sent back.
+   */
+  availableNudges: z.array(NotificationTypeSchema).optional(),
 });
 export type NotificationSettings = z.infer<typeof NotificationSettingsSchema>;
+
+// ============================================================================
+// Reminders ("nudges") and the ops-dashboard switch behind each one.
+//
+// Every reminder is OFF until someone at SeamFlow turns it on from the
+// dashboard, and turning one off stops it at once — the server checks the
+// switch on every run. `verification` additionally needs the platform
+// verification switch to be on: there is no point inviting tailors to a flow
+// that is hidden from them.
+// ============================================================================
+
+export const NUDGE_KEYS = [
+  // to the tailor
+  'invoice_missing',
+  'inactive',
+  'feed_upload',
+  'balance_due',
+  'unanswered_message',
+  'design_saved',
+  'weekly_summary',
+  'verification',
+  // to the client
+  'new_designs',
+  'fitting_waiting',
+  'reorder',
+] as const;
+export const NudgeKeySchema = z.enum(NUDGE_KEYS);
+export type NudgeKey = z.infer<typeof NudgeKeySchema>;
+
+/** The NotificationType each reminder is sent (and muted) as. */
+export const NUDGE_TYPE: Record<NudgeKey, NotificationType> = {
+  invoice_missing: 'nudge.invoice_missing',
+  inactive: 'nudge.inactive',
+  feed_upload: 'nudge.feed_upload',
+  balance_due: 'nudge.balance_due',
+  unanswered_message: 'nudge.unanswered_message',
+  design_saved: 'nudge.design_saved',
+  weekly_summary: 'nudge.weekly_summary',
+  verification: 'nudge.verification',
+  new_designs: 'feed.new_designs',
+  fitting_waiting: 'nudge.fitting_waiting',
+  reorder: 'nudge.reorder',
+};
+
+/** Stored switch state. A key that is absent is OFF. */
+export const NudgeSwitchesSchema = z.record(NudgeKeySchema, z.boolean());
+export type NudgeSwitches = Partial<Record<NudgeKey, boolean>>;
+
+export const SetNudgeSwitchSchema = z.object({ key: NudgeKeySchema, on: z.boolean() }).strict();
+export type SetNudgeSwitch = z.infer<typeof SetNudgeSwitchSchema>;

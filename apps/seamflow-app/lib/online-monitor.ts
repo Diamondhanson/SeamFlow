@@ -37,6 +37,13 @@ export interface OnlineMonitorDeps {
   subscribe: (cb: (state: LinkState) => void) => () => void;
   /** Resolves true when our own service answers. Never needs to throw. */
   checkService: () => Promise<boolean>;
+  /**
+   * Fires when the app comes back to the foreground. Optional; see below.
+   * Returns the unsubscribe.
+   */
+  onResume?: (cb: () => void) => () => void;
+  /** Read the link state afresh (NetInfo.refresh()). Used on resume. */
+  readLink?: () => Promise<LinkState>;
   setTimer?: (fn: () => void, ms: number) => unknown;
   clearTimer?: (id: unknown) => void;
 }
@@ -71,7 +78,7 @@ export function startOnlineMonitor(
     timer = setTimer(() => void verify(mine), RECHECK_MS);
   };
 
-  const unsubscribe = deps.subscribe((state) => {
+  const handle = (state: LinkState) => {
     generation += 1;
     cancelTimer();
     const mine = generation;
@@ -82,11 +89,32 @@ export function startOnlineMonitor(
     if (state.isInternetReachable !== false) return listener(true);
     // Link up, probe failed. Don't take Google's word for it.
     void verify(mine);
-  });
+  };
+
+  const unsubscribe = deps.subscribe(handle);
+
+  // Coming back from the background. NetInfo only speaks when ITS answer
+  // changes, and while the app was suspended it may have recorded "no link"
+  // (the radio sleeps, the OS pauses us) and then never been told the link
+  // came back. We would then stay offline for good: every query paused, every
+  // save waiting for a connection that, as far as we know, never returns. From
+  // the outside that is a frozen app that only a force-quit fixes. So on every
+  // resume, read the link afresh and decide again.
+  const stopResume =
+    deps.onResume && deps.readLink
+      ? deps.onResume(() => {
+          void deps.readLink!()
+            .then((state) => {
+              if (!stopped) handle(state);
+            })
+            .catch(() => {});
+        })
+      : () => {};
 
   return () => {
     stopped = true;
     cancelTimer();
     unsubscribe();
+    stopResume();
   };
 }

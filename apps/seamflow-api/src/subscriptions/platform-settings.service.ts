@@ -12,13 +12,22 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { eq } from 'drizzle-orm';
-import { defaultPrices, PriceTableSchema, type PriceTable } from '@seamflow/schemas';
+import {
+  defaultPrices,
+  NUDGE_KEYS,
+  NudgeSwitchesSchema,
+  PriceTableSchema,
+  type NudgeKey,
+  type NudgeSwitches,
+  type PriceTable,
+} from '@seamflow/schemas';
 import { DbService } from '../db/db.service';
 import { platformSettings } from '../db/schema';
 
 export const ENFORCEMENT_KEY = 'subscription_enforcement';
 export const VERIFICATION_KEY = 'verification_visible';
 export const PRICES_KEY = 'subscription_prices';
+export const NUDGES_KEY = 'nudge_switches';
 const CACHE_MS = 15_000;
 
 @Injectable()
@@ -95,6 +104,38 @@ export class PlatformSettingsService {
    */
   async verificationVisible(): Promise<boolean> {
     return this.get<boolean>(VERIFICATION_KEY, false);
+  }
+
+  /**
+   * The reminder switches, as stored. Absent or unreadable means OFF: a
+   * database blip must never start buzzing every phone on the platform.
+   */
+  async nudgeSwitches(): Promise<NudgeSwitches> {
+    const raw = await this.get<unknown>(NUDGES_KEY, {});
+    const parsed = NudgeSwitchesSchema.safeParse(raw ?? {});
+    return parsed.success ? (parsed.data as NudgeSwitches) : {};
+  }
+
+  /**
+   * May this reminder go out right now?
+   *
+   * The verification reminder also needs verification itself to be visible.
+   * Its switch can only be turned on while that is true, but verification can
+   * be hidden again afterwards — and from then on the reminder must stop too,
+   * without anyone having to remember to flip it.
+   */
+  async nudgeOn(key: NudgeKey): Promise<boolean> {
+    const switches = await this.nudgeSwitches();
+    if (switches[key] !== true) return false;
+    if (key === 'verification') return this.verificationVisible();
+    return true;
+  }
+
+  /** Every reminder that may go out right now. */
+  async nudgesOn(): Promise<NudgeKey[]> {
+    const out: NudgeKey[] = [];
+    for (const k of NUDGE_KEYS) if (await this.nudgeOn(k)) out.push(k);
+    return out;
   }
 
   /**

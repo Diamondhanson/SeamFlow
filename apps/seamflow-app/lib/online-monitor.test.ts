@@ -115,4 +115,32 @@ describe('startOnlineMonitor', () => {
     expect(h.timers.size).toBe(0);
     expect(h.unsubscribed).toHaveBeenCalledTimes(1);
   });
+
+  it('re-reads the link when the app comes back, so a stale "offline" cannot stick', async () => {
+    let emit: (s: LinkState) => void = () => {};
+    let resume: () => void = () => {};
+    const seen: boolean[] = [];
+    const stopResume = jest.fn();
+    const stop = startOnlineMonitor((o) => seen.push(o), {
+      subscribe: (cb) => {
+        emit = cb;
+        return () => {};
+      },
+      checkService: async () => true,
+      onResume: (cb) => {
+        resume = cb;
+        return stopResume;
+      },
+      readLink: async () => link(true, true),
+    });
+    // Suspended: the last thing NetInfo said was "no link"…
+    emit(link(false, false));
+    expect(seen).toEqual([false]);
+    // …and it never spoke again. Resuming asks afresh and recovers.
+    resume();
+    await new Promise((r) => setImmediate(r));
+    expect(seen).toEqual([false, true]);
+    stop();
+    expect(stopResume).toHaveBeenCalledTimes(1);
+  });
 });

@@ -9,6 +9,7 @@
 // ============================================================================
 
 import NetInfo from '@react-native-community/netinfo';
+import { AppState } from 'react-native';
 import { config } from './config';
 import { startOnlineMonitor } from './online-monitor';
 
@@ -42,5 +43,12 @@ export function subscribeOnline(listener: (online: boolean) => void): () => void
   return startOnlineMonitor(listener, {
     subscribe: (cb) => NetInfo.addEventListener(cb),
     checkService: ourServiceAnswers,
+    onResume: (cb) => {
+      const sub = AppState.addEventListener('change', (state) => {
+        if (state === 'active') cb();
+      });
+      return () => sub.remove();
+    },
+    readLink: () => NetInfo.refresh(),
   });
 }

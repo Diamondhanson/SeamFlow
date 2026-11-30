@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { and, desc, eq, isNull, lt, or, sql } from 'drizzle-orm';
+import { NUDGE_TYPE } from '@seamflow/schemas';
 import type {
   Notification,
   NotificationPage,
@@ -8,6 +9,7 @@ import type {
 } from '@seamflow/schemas';
 import { DbService } from '../db/db.service';
 import { notificationSettings, notifications } from '../db/schema';
+import { PlatformSettingsService } from '../subscriptions/platform-settings.service';
 
 /**
  * Read side of the notification inbox. Writes go through
@@ -16,7 +18,10 @@ import { notificationSettings, notifications } from '../db/schema';
  */
 @Injectable()
 export class NotificationInboxService {
-  constructor(private readonly dbService: DbService) {}
+  constructor(
+    private readonly dbService: DbService,
+    private readonly platform: PlatformSettingsService,
+  ) {}
 
   /**
    * Newest-first page for one user.
@@ -119,7 +124,15 @@ export class NotificationInboxService {
       .from(notificationSettings)
       .where(eq(notificationSettings.userId, userId))
       .limit(1);
-    return { mutedTypes: (row?.mutedTypes ?? []) as NotificationType[] };
+    return {
+      mutedTypes: (row?.mutedTypes ?? []) as NotificationType[],
+      availableNudges: await this.availableNudges(),
+    };
+  }
+
+  /** Reminder types switched on from the ops dashboard right now. */
+  private async availableNudges(): Promise<NotificationType[]> {
+    return (await this.platform.nudgesOn()).map((k) => NUDGE_TYPE[k]);
   }
 
   async updateSettings(
@@ -133,7 +146,7 @@ export class NotificationInboxService {
         target: notificationSettings.userId,
         set: { mutedTypes: input.mutedTypes, updatedAt: new Date() },
       });
-    return { mutedTypes: input.mutedTypes };
+    return { mutedTypes: input.mutedTypes, availableNudges: await this.availableNudges() };
   }
 
   // ── cursor helpers ─────────────────────────────────────────────────────────

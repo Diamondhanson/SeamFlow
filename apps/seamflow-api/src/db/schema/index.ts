@@ -13,6 +13,7 @@ export * from './sync';
 export * from './device-tokens';
 export * from './notification-preferences';
 export * from './order-reminder-log';
+export * from './nudge-log';
 export * from './share-links';
 export * from './order-claims';
 export * from './feed-posts';

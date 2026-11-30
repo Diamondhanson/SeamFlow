@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TailorsModule } from '../tailors/tailors.module';
+import { PlatformSettingsModule } from '../subscriptions/platform-settings.module';
 import { NotificationsController } from './notifications.controller';
 import { NotificationsService } from './notifications.service';
 import { EmailService } from './email.service';
@@ -16,7 +17,7 @@ import { NotificationInboxService } from './notification-inbox.service';
  *   NotificationInbox        the role-neutral durable record + per-user mutes.
  */
 @Module({
-  imports: [TailorsModule],
+  imports: [TailorsModule, PlatformSettingsModule],
   controllers: [
     NotificationsController,
     NotificationPreferencesController,

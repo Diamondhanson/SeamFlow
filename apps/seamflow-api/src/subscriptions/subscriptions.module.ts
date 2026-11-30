@@ -9,6 +9,7 @@ import { paymentProviderFactory } from './providers/payment-provider.factory';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { SubscriptionsController } from './subscriptions.controller';
 import { SubscriptionsAdminController } from './subscriptions-admin.controller';
+import { NudgesAdminController } from './nudges-admin.controller';
 import { StaffGuard } from '../common/staff.guard';
 
 /**
@@ -17,7 +18,12 @@ import { StaffGuard } from '../common/staff.guard';
  */
 @Module({
   imports: [TailorsModule, NotificationsModule, AdminModule, PlatformSettingsModule],
-  controllers: [SubscriptionsController, SubscriptionsAdminController, CheckoutController],
+  controllers: [
+    SubscriptionsController,
+    SubscriptionsAdminController,
+    NudgesAdminController,
+    CheckoutController,
+  ],
   providers: [SubscriptionsService, CheckoutService, StaffGuard, paymentProviderFactory],
   exports: [SubscriptionsService, PlatformSettingsModule, CheckoutService],
 })

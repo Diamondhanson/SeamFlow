@@ -45,6 +45,7 @@ const GROUPS: { title: string; items: { href: string; label: string }[] }[] = [
     title: 'System',
     items: [
       { href: '/notifications', label: 'Notifications' },
+      { href: '/reminders', label: 'Reminders' },
       { href: '/health', label: 'Data health' },
     ],
   },

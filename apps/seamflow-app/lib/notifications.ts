@@ -210,6 +210,9 @@ export async function sendPushTest(): Promise<number> {
  * running / backgrounded) and a cold start (app launched by the tap). Mount
  * once, inside the authed router context.
  */
+/** Notification taps already acted on, for the life of the process. */
+const handledTaps = new Set<string>();
+
 export function useNotificationTapHandler(): void {
   const { mode, setMode } = useMode();
   useEffect(() => {
@@ -245,6 +248,41 @@ export function useNotificationTapHandler(): void {
       const base = treeFor(targetMode);
       if (targetMode !== mode) setMode(targetMode);
 
+      // Nudges open a place, not a record: the new-order form, the tailor's
+      // designs, or the client's discovery feed.
+      const screen = (d as { screen?: unknown } | null | undefined)?.screen;
+      if (screen === 'new-order') {
+        router.push('/(app)/new-order' as never);
+        return;
+      }
+      if (screen === 'invoices') {
+        router.push('/(app)/invoices' as never);
+        return;
+      }
+      if (screen === 'messages') {
+        router.push(`${base}/messages` as never);
+        return;
+      }
+      if (screen === 'verification') {
+        router.push('/(app)/verification' as never);
+        return;
+      }
+      if (screen === 'tailor') {
+        const tailorId = (d as { tailorId?: unknown } | null | undefined)?.tailorId;
+        if (typeof tailorId === 'string' && tailorId) {
+          router.push({ pathname: '/discover/tailor/[tailorId]', params: { tailorId } } as never);
+        }
+        return;
+      }
+      if (screen === 'works') {
+        router.push('/(app)/works' as never);
+        return;
+      }
+      if (screen === 'discover') {
+        router.push('/discover' as never);
+        return;
+      }
+
       // entityType/entityId is the current shape and mirrors the inbox row, so
       // tapping a push and tapping its inbox entry land in the same place.
       const entityId = d?.entityId;
@@ -272,16 +310,27 @@ export function useNotificationTapHandler(): void {
       }
     };
 
+    // Each tap is routed ONCE. This effect re-runs whenever the mode changes —
+    // and routing a tap can itself change the mode — and the "last response"
+    // below is still the same old tap every time it is asked. Without this the
+    // app would jump back to that notification's screen on every side switch.
+    const routeOnce = (resp: { notification: { request: { identifier: string; content: { data?: unknown } } } }) => {
+      const id = resp.notification.request.identifier;
+      if (handledTaps.has(id)) return;
+      handledTaps.add(id);
+      routeTo(resp.notification.request.content.data);
+    };
+
     // Cold start: app was opened by tapping a notification.
     N.getLastNotificationResponseAsync()
       .then((resp) => {
-        if (resp) routeTo(resp.notification.request.content.data);
+        if (resp) routeOnce(resp);
       })
       .catch(() => {});
 
     // Warm: tapped while the app was running or backgrounded.
     const sub = N.addNotificationResponseReceivedListener((resp) => {
-      routeTo(resp.notification.request.content.data);
+      routeOnce(resp);
     });
     return () => sub.remove();
   }, [mode, setMode]);

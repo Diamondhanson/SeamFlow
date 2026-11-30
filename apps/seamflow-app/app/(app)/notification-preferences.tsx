@@ -33,7 +33,22 @@ const LEAD_OPTIONS = [7, 3, 2, 1, 0]; // days before due; label keys lead_<n>
  * and it's the one place they'll come to when they DO want to turn something
  * off. Add an entry here the same commit you wire the emit() call.
  */
-const MUTABLE_TYPES: NotificationType[] = ['enquiry.received'];
+const MUTABLE_TYPES: NotificationType[] = [
+  'enquiry.received',
+  // Reminders. Each is listed only while SeamFlow has it switched on (the
+  // server sends `availableNudges`), so nobody is offered a switch for a
+  // reminder that cannot arrive.
+  'nudge.invoice_missing',
+  'nudge.unanswered_message',
+  'nudge.balance_due',
+  'nudge.weekly_summary',
+  'nudge.inactive',
+  'nudge.design_saved',
+  'nudge.feed_upload',
+  'nudge.verification',
+];
+
+const isReminder = (type: NotificationType) => type.startsWith('nudge.');
 
 export default function NotificationPreferences() {
   // Mirrors the server's answer, flipped optimistically: a switch that waits
@@ -231,7 +246,9 @@ export default function NotificationPreferences() {
           <Text variant="bodySm" tone="textMuted" style={styles.notifHint}>
             {t('notifications.inboxSectionHint')}
           </Text>
-          {MUTABLE_TYPES.map((type) => (
+          {MUTABLE_TYPES.filter(
+            (type) => !isReminder(type) || (settingsQ.data?.availableNudges ?? []).includes(type),
+          ).map((type) => (
             <ToggleRow
               key={type}
               label={t(`notifications.type_${type.replace(/\./g, '_')}_label`)}
