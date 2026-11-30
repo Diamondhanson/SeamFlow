@@ -26,12 +26,14 @@ export function ReminderSwitch({
   const [pending, start] = useTransition();
   const [on, setOn] = useState(initial);
   const [error, setError] = useState<string | null>(null);
+  // The change waiting to be confirmed, if any. Confirmation is asked on the
+  // page rather than with the browser's confirm(): after a few dialogs in a
+  // row Chrome offers to block the site's dialogs, and from then on confirm()
+  // silently answers "cancel" — the button looks fine and does nothing.
+  const [asking, setAsking] = useState<boolean | null>(null);
 
-  const flip = (next: boolean) => {
-    const question = next
-      ? `Turn ON “${reminder.title}”? ${reminder.who} start receiving it on the next run.`
-      : `Turn OFF “${reminder.title}”? Nobody will receive it until you turn it back on.`;
-    if (!confirm(question)) return;
+  const apply = (next: boolean) => {
+    setAsking(null);
     start(async () => {
       setError(null);
       try {
@@ -66,16 +68,42 @@ export function ReminderSwitch({
         ) : null}
         {error ? <p className="mt-1 text-xs text-bad">{error}</p> : null}
       </div>
-      <button
-        type="button"
-        disabled={pending || (!on && !canTurnOn)}
-        onClick={() => flip(!on)}
-        className={`border px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50 ${
-          on ? 'border-rule text-ink hover:border-ink' : 'border-ink bg-ink text-paper hover:opacity-90'
-        }`}
-      >
-        {pending ? 'Working…' : on ? 'Turn off' : 'Turn on'}
-      </button>
+      {asking === null ? (
+        <button
+          type="button"
+          disabled={pending || (!on && !canTurnOn)}
+          onClick={() => setAsking(!on)}
+          className={`border px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50 ${
+            on ? 'border-rule text-ink hover:border-ink' : 'border-ink bg-ink text-paper hover:opacity-90'
+          }`}
+        >
+          {pending ? 'Working…' : on ? 'Turn off' : 'Turn on'}
+        </button>
+      ) : (
+        <div className="flex flex-col items-end gap-2">
+          <span className="max-w-xs text-right text-xs text-muted">
+            {asking
+              ? `${reminder.who} start receiving this on the next run.`
+              : 'Nobody receives this until you turn it back on.'}
+          </span>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setAsking(null)}
+              className="border border-rule px-3 py-2 text-sm text-ink hover:border-ink"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={() => apply(asking)}
+              className="border border-ink bg-ink px-3 py-2 text-sm font-medium text-paper hover:opacity-90"
+            >
+              {asking ? 'Yes, turn on' : 'Yes, turn off'}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
